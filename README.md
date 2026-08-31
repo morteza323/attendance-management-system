@@ -3,167 +3,123 @@
 **Version 16.0** · Portable · Offline-first · Windows-friendly
 
 A modular **desktop + optional web + optional local API** attendance platform.  
-Originally built as a **bachelor’s final project (2024)** and expanded into a multi-role, department-scoped system suitable for local schools, departments, and academic portfolios (GitHub / master’s applications).
+Originally a **bachelor’s final project (2024)**, expanded into a multi-role system for local schools, departments, and academic portfolios.
+
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+---
+
+## Screenshots
+
+| Login | Dashboard |
+|:---:|:---:|
+| ![Login](docs/screenshots/login%20page%20.png) | ![Dashboard](docs/screenshots/dashbord%20of%20admin.png) |
+
+| Take attendance | Users |
+|:---:|:---:|
+| ![Attendance](docs/screenshots/take%20attendance%20tab%20of%20admin.png) | ![Users](docs/screenshots/users%20tab%20of%20admin.png) |
+
+| Persian / Head | Dark theme |
+|:---:|:---:|
+| ![Persian](docs/screenshots/head%20group%20user%20and%20persian%20lang.png) | ![Dark](docs/screenshots/professor%20with%20dark%20theme%20setting.png) |
+
+More images: [docs/screenshots](docs/screenshots).
 
 ---
 
 ## Goal
 
-Provide a **fully local** attendance solution that:
+A **fully local** attendance tool that:
 
-- Runs on a normal Windows PC without mandatory internet, cloud, RFID, or GPS
-- Supports **roles and permissions** (admin, department head, professor, assistant, viewer, student, guest)
-- Lets staff mark attendance quickly (list or manual), export reports, and manage classes/students/departments
-- Stays **portable**: SQLite database, optional JSON sync, optional local FastAPI server for multi-user demos
-
-This is **software-centric**: strong UX, rules, audit, and structure — not a hardware terminal product.
+- Runs on a normal PC (no required cloud, GPS, or RFID)
+- Supports **roles**: Admin, Head, Professor, Assistant, Viewer, Student, Guest
+- Handles classes, students, sessions, reports, leaves, and academic terms
+- Stays **portable** with SQLite (+ optional JSON sync and local FastAPI)
 
 ---
 
 ## Features
 
-| Area | What you get |
-|------|----------------|
-| **Roles** | Admin · Head (department-scoped) · Professor · Assistant · Viewer · Student portal · Guest (read-only, masked IDs) |
-| **People & org** | Departments, classes, students (first + optional last name), professor↔class assignment, head↔department |
-| **Attendance** | Session flow, mark present/absent/late/excused, history, monthly calendar |
-| **Rules** | Configurable: warn after N absences · late threshold · lock after N failed logins |
-| **Reports** | Excel · HTML · PDF (header + summary) |
-| **Import** | Students (text/file) · Excel batch (classes + students) · departments · professors |
-| **UX** | Bilingual EN/FA autocomplete (subjects, departments, first names) · arrow-key suggestions · per-user language & theme · sortable tables |
-| **Terms** | Academic term codes (e.g. `40502` → 1405 Spring) with auto-detect from system date |
-| **Admin tools** | Seed random demo data + **Undo last seed** · backup/restore DB · wipe · audit log (filterable) |
-| **Sync** | JSON export/import · auto-export for web (`desktop/data/sync/`) |
-| **Optional API** | FastAPI on the **same SQLite file** for multi-client demos |
+- **RBAC** with department and class scoping
+- Attendance sessions (list + manual), history, monthly calendar
+- Configurable rules (absence warnings, late threshold, login lockout)
+- Reports: Excel, HTML, PDF
+- Import: text, Excel batch, departments, professors
+- Bilingual EN/FA autocomplete (subjects, departments, first names)
+- Per-user language and theme
+- Seed / Undo seed demo data (admin)
+- Optional FastAPI sharing the same SQLite DB
 
 ---
 
-## Default credentials & first run
+## Default credentials
 
-### First launch
+### First run
+1. Empty database → **Create Admin**
+2. You choose username and password (no fixed default admin password)
 
-1. If the database is empty, the app shows **Create Admin** (first-run).
-2. Choose your own **username** and **password** — that account is the system admin.
+### After Seed (admin → Settings)
+| Account type | Password |
+|--------------|----------|
+| Seeded staff (professor, head, …) | `demo123` |
+| Imported professors | `prof123` |
 
-There is **no fixed default admin password** after first setup. You define it.
-
-### Demo / seeded accounts
-
-If you use **Settings → Seed random demo data** (admin only):
-
-| Kind | Default password | Notes |
-|------|------------------|--------|
-| Seeded professors / assistants / heads / viewers | `demo123` | Random usernames like `maria42` |
-| Imported professors (Users → Import Professors) | `prof123` | Lines: `username,Full Name` or full name only |
-
-- **Guest:** use the Guest button on the login screen (no password).
-- **Student portal:** username = student **name**, password = student **ID code**.
-
-After seed, you can **Undo last seed** (restores DB snapshot — then **restart** the app).
+- **Guest:** Guest button on login (no password)
+- **Student portal:** name = username, student ID code = password
 
 ---
 
-## How the app works (short)
+## Install
 
-1. **Admin** creates departments, classes, users; assigns departments and classes.
-2. **Head** manages only their department’s teachers/classes.
-3. **Professor / Assistant** only see assigned classes and mark attendance there.
-4. **Viewer** read-only; **Guest** sees limited, masked data.
-5. **Student** logs in with name + code and sees personal attendance history.
-6. Data lives in **local SQLite**; reports export to files; optional JSON sync feeds the web client.
-
----
-
-## Requirements
-
-- Python **3.10+** (3.11–3.14 OK)
-- Windows 10/11 recommended (Linux/macOS with Tk also fine)
-- Install deps:
-
-```bash
+```text
 pip install -r requirements.txt
 
-Run — Desktop
-Bash# From project root (recommended)
-python launcher.py
-
-# Or directly
-cd desktop
+Run Desktop
+From project root:
+textpython launcher.py
+Or:
+textcd desktop
 python main.py
-On Windows you can double-click START.bat.
+Windows: double-click START.bat.
 
-Run — Web (offline)
-Open in a browser:
-textweb/index.html
-Import/sync JSON from the desktop admin tools when you want shared demo data. No required backend.
+Run Web (offline)
+Open web/index.html in a browser.
 
-Run — Optional local API (multi-user demo)
-Shares the same SQLite database as the desktop app.
-Bashpip install fastapi uvicorn
-# From project root
+Optional: import JSON sync produced by the desktop admin tools.
+
+Run optional local API
+textpip install fastapi uvicorn
 uvicorn server.app:app --host 127.0.0.1 --port 8000
-Useful endpoints:
+Endpoints: /health, /login, /classes, /students, /attendance, /stats
 
-GET  /health
-POST /login — JSON body: {"username":"...","password":"..."}
-GET  /classes
-GET  /students
-GET  /attendance
-GET  /stats
+Desktop works without this server.
 
-Desktop works fully without this server.
+Excel batch template
+Sheet Classes: name, code, description, department
 
-Excel batch import
-Students → Excel Batch
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-SheetColumnsClassesname, code, description, departmentStudentsstudent_id, name, class_name (or class_code)
+Sheet Students: student_id, name, class_name (or class_code)
 
 Project layout
 textattendance-management-system/
 ├── launcher.py
 ├── START.bat / START.ps1 / START.sh
 ├── requirements.txt
-├── README.md
-├── LICENSE
-├── assets/app_icon.png
-├── desktop/
-│   ├── main.py
-│   └── app/
-│       ├── database.py
-│       ├── ui/
-│       ├── services/
-│       └── utils/
-├── server/
-│   └── app.py
-├── web/
-└── docs/
+├── desktop/          # Tk + ttkbootstrap app
+├── server/           # Optional FastAPI
+├── web/              # Offline web client
+├── docs/screenshots/
+└── assets/
+Note: desktop/data/attendance.db is runtime data only (gitignored).
 
-Security notes
+Autocomplete dictionaries live in desktop/app/utils/ (code), not in the DB.
 
-Passwords are hashed in the local SQLite DB (trust model = local machine / lab).
-Failed logins can lock an account after N attempts (admin Settings → Attendance rules).
-Choose a strong admin password on first run.
-Not a multi-tenant cloud SaaS — aimed at local / department / portfolio use.
-
+Deleting the DB resets to first-run admin setup.
 
 License
-MIT — see LICENSE.
+MIT — see LICENSE [blocked].
+Bachelor project (2024) → modular v16 for portfolio and further academic work.
+
 
 Author note
 Bachelor project (2024), iteratively developed into a modular v16 codebase for portfolio and further academic work.
