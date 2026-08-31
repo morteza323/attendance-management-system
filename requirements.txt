@@ -1,0 +1,10 @@
+ttkbootstrap>=1.10.1
+pandas>=2.0.0
+openpyxl>=3.1.0
+jdatetime>=4.1.0
+Babel>=2.12.0
+# Optional: tkcalendar was in original but not required in refactored version
+# tkcalendar>=1.6.1
+reportlab>=4.0.0
+fastapi>=0.110.0
+uvicorn>=0.27.0

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Management System v6</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="top-icons">
+    <button class="icon-btn" id="btn-home" title="Home"><i class="fas fa-home"></i></button>
+    <button class="icon-btn" id="btn-settings" title="Settings"><i class="fas fa-cog"></i></button>
+  </div>
+
+  <div class="container">
+    <!-- AUTH -->
+    <section id="panel-auth">
+      <header style="text-align:center;margin-bottom:1.5rem">
+        <h1 data-i18n="title">Attendance Management System</h1>
+        <p class="subtitle" data-i18n="subtitle">Web v6</p>
+      </header>
+      <div class="card">
+        <label data-i18n="fullName">Full name</label>
+        <input id="auth-name" />
+        <label data-i18n="username">Username</label>
+        <input id="auth-user" />
+        <label data-i18n="password">Password</label>
+        <input id="auth-pass" type="password" />
+        <div class="btn-group">
+          <button class="btn btn-success" id="btn-login" data-i18n="login">Login</button>
+          <button class="btn" id="btn-register" data-i18n="register">Register</button>
+          <button class="btn btn-outline" id="btn-guest" data-i18n="guest">Guest</button>
+        </div>
+        <p class="subtitle" style="margin-top:1rem">Default admin: admin / admin123</p>
+      </div>
+    </section>
+
+    <!-- HOME -->
+    <section id="panel-home" class="hidden">
+      <header style="text-align:center;margin-bottom:1rem">
+        <h1 data-i18n="title">Attendance Management System</h1>
+        <p class="subtitle" id="whoami"></p>
+      </header>
+      <div class="card" style="text-align:center">
+        <label data-i18n="selectClass">Select class</label>
+        <select id="att-class-select"></select>
+        <div class="btn-group" style="justify-content:center">
+          <button class="btn btn-success btn-large" id="btn-start"><i class="fas fa-play"></i> <span data-i18n="start">Start</span></button>
+        </div>
+        <div class="btn-group" style="justify-content:center;margin-top:1rem">
+          <button class="btn" id="btn-classes" data-i18n="classes">Classes</button>
+          <button class="btn" id="btn-manage" data-i18n="manage">Students</button>
+          <button class="btn btn-outline" id="btn-manual" data-i18n="modeManual">Manual</button>
+          <button class="btn btn-outline" id="btn-history" data-i18n="history">History</button>
+          <button class="btn btn-danger" id="btn-logout" data-i18n="logout">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-classes" class="hidden">
+      <div class="card">
+        <h2 data-i18n="classes">Classes</h2>
+        <label data-i18n="className">Class name</label>
+        <input id="new-class-name" />
+        <button class="btn btn-success" id="btn-add-class" data-i18n="addClass">Add Class</button>
+        <div id="classes-list" style="margin-top:1rem"></div>
+        <button class="btn btn-outline" onclick="show('home')" data-i18n="back">Back</button>
+      </div>
+    </section>
+
+    <section id="panel-manage" class="hidden">
+      <div class="card">
+        <h2 data-i18n="manage">Manage Students</h2>
+        <label data-i18n="selectClass">Select class</label>
+        <select id="stu-class-select"></select>
+        <p class="subtitle" data-i18n="studentsPlaceholder">ID, Name per line</p>
+        <textarea id="students-text" rows="12" style="width:100%;padding:0.75rem;border-radius:8px;border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.6);color:#f8fafc;font-family:monospace"></textarea>
+        <div class="btn-group">
+          <button class="btn btn-success" id="btn-save-students" data-i18n="saveStudents">Save</button>
+          <button class="btn btn-outline" id="btn-load-students" data-i18n="loadStudents">Load</button>
+          <button class="btn btn-outline" onclick="show('home')" data-i18n="back">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-session" class="hidden">
+      <div class="card" style="text-align:center">
+        <p id="session-progress" class="subtitle"></p>
+        <h2 id="session-student" style="font-size:1.8rem;margin:1.5rem 0;white-space:pre-line"></h2>
+        <div class="btn-group" style="justify-content:center">
+          <button class="btn btn-success btn-large" id="btn-present" data-i18n="present">Present</button>
+          <button class="btn btn-danger btn-large" id="btn-absent" data-i18n="absent">Absent</button>
+        </div>
+        <div class="btn-group" style="justify-content:center">
+          <button class="btn" id="btn-late" data-i18n="late">Late</button>
+          <button class="btn" id="btn-excused" data-i18n="excused">Excused</button>
+        </div>
+        <div class="btn-group" style="justify-content:center;margin-top:1rem">
+          <button class="btn btn-outline" id="btn-prev" data-i18n="prev">Previous</button>
+          <button class="btn btn-outline" id="btn-skip" data-i18n="skip">Skip</button>
+          <button class="btn btn-outline" id="btn-finish" data-i18n="finish">Finish</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-manual" class="hidden">
+      <div class="card">
+        <h2 data-i18n="modeManual">Manual</h2>
+        <form id="form-manual">
+          <label data-i18n="name">Name</label>
+          <input id="manual-name" required />
+          <div class="form-row">
+            <div>
+              <label data-i18n="date">Date</label>
+              <input type="date" id="manual-date" required />
+            </div>
+            <div>
+              <label data-i18n="status">Status</label>
+              <select id="manual-status">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+                <option value="Excused">Excused</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success" data-i18n="submit">Submit</button>
+          <button type="button" class="btn btn-outline" onclick="show('home')" data-i18n="back">Back</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="panel-history" class="hidden">
+      <div class="card">
+        <h2 data-i18n="history">History</h2>
+        <div class="toolbar">
+          <input type="search" id="hist-search" placeholder="Search..." />
+          <button class="btn btn-outline" id="btn-csv" data-i18n="exportCsv">CSV</button>
+          <button class="btn btn-outline" id="btn-html" data-i18n="exportHtml">HTML</button>
+          <button class="btn btn-danger" id="btn-clear-hist" data-i18n="clearHistory">Clear</button>
+          <span class="stats" id="hist-total"></span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>ID</th><th data-i18n="studentId">SID</th><th data-i18n="studentName">Name</th><th data-i18n="date">Date</th><th data-i18n="status">Status</th></tr></thead>
+            <tbody id="hist-body"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-outline" style="margin-top:1rem" onclick="show('home')" data-i18n="back">Back</button>
+      </div>
+    </section>
+
+    <section id="panel-settings" class="hidden">
+      <div class="card">
+        <h2 data-i18n="settings">Settings</h2>
+        <label data-i18n="language">Language</label>
+        <select id="lang-select">
+          <option value="en">English</option>
+          <option value="fa">فارسی</option>
+        </select>
+        <div class="btn-group" style="margin-top:1rem">
+          <button class="btn" id="btn-export-json">Export JSON</button>
+          <button class="btn btn-outline" id="btn-import-json">Import JSON</button>
+          <input type="file" id="file-import-json" accept=".json,application/json" class="hidden" />
+        </div>
+        <button class="btn btn-outline" onclick="show(currentUser ? 'home' : 'auth')" data-i18n="back">Back</button>
+      </div>
+    </section>
+  </div>
+  <div id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
