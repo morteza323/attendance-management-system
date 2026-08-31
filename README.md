@@ -5,8 +5,8 @@
 A modular **desktop + optional web + optional local API** attendance platform.  
 Originally a **bachelor’s final project (2024)**, expanded into a multi-role system for local schools, departments, and academic portfolios.
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ---
 
@@ -24,24 +24,24 @@ Originally a **bachelor’s final project (2024)**, expanded into a multi-role s
 |:---:|:---:|
 | ![Persian](docs/screenshots/head%20group%20user%20and%20persian%20lang.png) | ![Dark](docs/screenshots/professor%20with%20dark%20theme%20setting.png) |
 
-More images: [docs/screenshots](docs/screenshots).
+More images: [docs/screenshots](docs/screenshots)
 
 ---
 
 ## Goal
 
-A **fully local** attendance tool that:
+A fully local attendance tool that:
 
 - Runs on a normal PC (no required cloud, GPS, or RFID)
-- Supports **roles**: Admin, Head, Professor, Assistant, Viewer, Student, Guest
+- Supports roles: Admin, Head, Professor, Assistant, Viewer, Student, Guest
 - Handles classes, students, sessions, reports, leaves, and academic terms
-- Stays **portable** with SQLite (+ optional JSON sync and local FastAPI)
+- Stays portable with SQLite (optional JSON sync and local FastAPI)
 
 ---
 
 ## Features
 
-- **RBAC** with department and class scoping
+- RBAC with department and class scoping
 - Attendance sessions (list + manual), history, monthly calendar
 - Configurable rules (absence warnings, late threshold, login lockout)
 - Reports: Excel, HTML, PDF
@@ -49,17 +49,19 @@ A **fully local** attendance tool that:
 - Bilingual EN/FA autocomplete (subjects, departments, first names)
 - Per-user language and theme
 - Seed / Undo seed demo data (admin)
-- Optional FastAPI sharing the same SQLite DB
+- Optional FastAPI sharing the same SQLite database
 
 ---
 
 ## Default credentials
 
-### First run
-1. Empty database → **Create Admin**
+**First run**
+
+1. Empty database shows **Create Admin**
 2. You choose username and password (no fixed default admin password)
 
-### After Seed (admin → Settings)
+**After Seed** (admin → Settings)
+
 | Account type | Password |
 |--------------|----------|
 | Seeded staff (professor, head, …) | `demo123` |
@@ -72,54 +74,70 @@ A **fully local** attendance tool that:
 
 ## Install
 
-```text
-pip install -r requirements.txt
+    pip install -r requirements.txt
 
-Run Desktop
+---
+
+## Run Desktop
+
 From project root:
-textpython launcher.py
+
+    python launcher.py
+
 Or:
-textcd desktop
-python main.py
-Windows: double-click START.bat.
 
-Run Web (offline)
-Open web/index.html in a browser.
+    cd desktop
+    python main.py
 
-Optional: import JSON sync produced by the desktop admin tools.
+Windows: double-click `START.bat`.
 
-Run optional local API
-textpip install fastapi uvicorn
-uvicorn server.app:app --host 127.0.0.1 --port 8000
-Endpoints: /health, /login, /classes, /students, /attendance, /stats
+---
+
+## Run Web (offline)
+
+Open `web/index.html` in a browser.  
+Optional: import JSON sync from the desktop admin tools.
+
+---
+
+## Run optional local API
+
+    pip install fastapi uvicorn
+    uvicorn server.app:app --host 127.0.0.1 --port 8000
+
+Endpoints: `/health`, `/login`, `/classes`, `/students`, `/attendance`, `/stats`  
 
 Desktop works without this server.
 
-Excel batch template
-Sheet Classes: name, code, description, department
+---
 
-Sheet Students: student_id, name, class_name (or class_code)
+## Excel batch template
 
-Project layout
-textattendance-management-system/
-├── launcher.py
-├── START.bat / START.ps1 / START.sh
-├── requirements.txt
-├── desktop/          # Tk + ttkbootstrap app
-├── server/           # Optional FastAPI
-├── web/              # Offline web client
-├── docs/screenshots/
-└── assets/
-Note: desktop/data/attendance.db is runtime data only (gitignored).
+- **Classes sheet:** `name`, `code`, `description`, `department`
+- **Students sheet:** `student_id`, `name`, `class_name` (or `class_code`)
 
-Autocomplete dictionaries live in desktop/app/utils/ (code), not in the DB.
+---
 
+## Project layout
+
+    attendance-management-system/
+    ├── launcher.py
+    ├── START.bat / START.ps1 / START.sh
+    ├── requirements.txt
+    ├── desktop/           # Tk + ttkbootstrap app
+    ├── server/            # Optional FastAPI
+    ├── web/               # Offline web client
+    ├── docs/screenshots/
+    └── assets/
+
+**Note:** `desktop/data/attendance.db` is runtime data only (gitignored).  
+Autocomplete dictionaries live in `desktop/app/utils/` (code), not in the DB.  
 Deleting the DB resets to first-run admin setup.
 
-License
-MIT — see LICENSE [blocked].
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
 Bachelor project (2024) → modular v16 for portfolio and further academic work.
-
-
-Author note
-Bachelor project (2024), iteratively developed into a modular v16 codebase for portfolio and further academic work.
